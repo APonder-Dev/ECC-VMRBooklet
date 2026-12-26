@@ -7,7 +7,7 @@ Each section heading must be `## [x.y.z]` exactly (matching the git tag
 `vx.y.z`) - the release workflow extracts the section between two `## [`
 headings and uses it as that release's description.
 
-## [Unreleased]
+## [1.0.4]
 
 ### Changed
 
