@@ -9,8 +9,15 @@ headings and uses it as that release's description.
 
 ## [Unreleased]
 
+### Changed
+
+- Updated for Minecraft 26.4 (Deep Freeze). This version needs 26.4 or 26.4.1 and Fabric Loader 0.20.1+; keep using 1.0.3 on 26.3.
+- The 26.1, 26.2 and 26.3 release groups had garbled labels ("26.30 - 26.2", "26.5 - 26.3") and sorted out of order in the release breakdown. They now read 055 - 26.1, 056 - 26.2 and 057 - 26.3, right after 1.21.11.
+
 ### Added
 
+- All 28 new 26.4 items, in a new "058 - 26.4" release group: the snow brick, packed ice brick, calcite, polished calcite and polished calcite brick building sets, Chiseled Packed Ice, Chiseled Soulshale, Brittle Ice, Ice Crystal, Icicle, Ice Ball, Music Disc Flurry and the Frostbite Spawn Egg.
+- Crafting and stonecutter recipes for the 21 new craftable blocks, and acquisition notes for the 7 that can't be crafted.
 - A side tracker: pin any item to a small on-screen list along the edge of your screen, each row showing its own pill like "Elytra 2/5". Pins can follow your booklet or an imported friend's ("Diamond 7/10 · Alex"), and a row flashes when its count changes.
 - Pin with the new flag button next to an item's star (or press P) - on a friend's tab it pins their count. `/vbooklet track <item>`, `/vbooklet track friend <name> <item>`, `/vbooklet track` (list) and `/vbooklet track clear` do the same from chat.
 - The side tracker stays clear of the server's scoreboard sidebar and of the goal HUD, moving up or down (and folding extra rows into "+N more") when they're on the same side.

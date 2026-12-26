@@ -4,8 +4,8 @@ import dev.aponder.vmrbooklet.BookletData;
 import dev.aponder.vmrbooklet.BookletEntry;
 import dev.aponder.vmrbooklet.client.data.BookletLocalProgress;
 import dev.aponder.vmrbooklet.client.data.BookletSettings;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Tints container slots that hold an item you still need for the booklet, so
  * sorting loot or a shulker box shows at a glance what's worth keeping.
- * Called from a mixin right after vanilla draws each slot; the slot's own
- * x/y are already in the container's translated coordinate space.
+ * Called from a mixin right after vanilla draws each slot widget, with the
+ * screen position its item was drawn at.
  */
 public final class BookletSlotHighlight {
 
@@ -27,10 +27,12 @@ public final class BookletSlotHighlight {
 	private BookletSlotHighlight() {
 	}
 
-	public static void afterSlot(Screen screen, GuiGraphicsExtractor context, Slot slot) {
+	/** {@code x}/{@code y} are where the slot's 16x16 item is drawn, in screen coordinates. */
+	public static void afterSlot(GuiGraphicsExtractor context, Slot slot, int x, int y) {
 		// The creative tabs are a catalog of every item, not things you own -
 		// highlighting half of it would just be noise.
-		if (!BookletSettings.highlightNeeded() || screen instanceof CreativeModeInventoryScreen) {
+		if (!BookletSettings.highlightNeeded() || !slot.isActive()
+				|| Minecraft.getInstance().gui.screen() instanceof CreativeModeInventoryScreen) {
 			return;
 		}
 		ItemStack stack = slot.getItem();
@@ -42,8 +44,6 @@ public final class BookletSlotHighlight {
 			return;
 		}
 		boolean cb = BookletSettings.colorblind();
-		int x = slot.x;
-		int y = slot.y;
 		context.fill(x, y, x + SLOT_SIZE, y + SLOT_SIZE, cb ? TINT_CB : TINT);
 		BookletUi.border(context, x, y, SLOT_SIZE, SLOT_SIZE, cb ? EDGE_CB : EDGE);
 	}

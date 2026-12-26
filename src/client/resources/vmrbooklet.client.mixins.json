@@ -4,10 +4,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AbstractContainerScreenAccessor",
-    "AbstractContainerScreenMixin",
     "AbstractRecipeBookScreenAccessor",
     "CreativeModeInventoryScreenAccessor",
-    "RecipeBookComponentAccessor"
+    "RecipeBookComponentAccessor",
+    "SlotWidgetMixin"
   ],
   "injectors": {
     "defaultRequire": 1

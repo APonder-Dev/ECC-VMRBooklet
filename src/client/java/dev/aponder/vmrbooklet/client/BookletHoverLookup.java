@@ -10,6 +10,7 @@ import dev.aponder.vmrbooklet.client.mixin.RecipeBookComponentAccessor;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -34,7 +35,8 @@ final class BookletHoverLookup {
 			if (!VMRBookletClient.openBookletKey().matches(event) || isTyping(s)) {
 				return true;
 			}
-			Slot slot = ((AbstractContainerScreenAccessor) screen).vmrbooklet$hoveredSlot();
+			SlotWidget hovered = ((AbstractContainerScreenAccessor) screen).vmrbooklet$getHoveredSlot();
+			Slot slot = hovered == null ? null : hovered.slot();
 			if (slot == null || !slot.hasItem()) {
 				return true;
 			}

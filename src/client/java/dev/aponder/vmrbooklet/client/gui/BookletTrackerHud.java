@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -81,7 +80,7 @@ public final class BookletTrackerHud {
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(VMRBooklet.MOD_ID, "side_tracker"), BookletTrackerHud::extract);
 	}
 
-	private static void extract(GuiGraphicsExtractor context, DeltaTracker deltaTracker) {
+	private static void extract(GuiGraphicsExtractor context) {
 		if (!BookletSettings.trackerEnabled() || BookletTracker.isEmpty()) {
 			return;
 		}

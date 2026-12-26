@@ -135,7 +135,7 @@ public class BookletSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
 		context.fill(0, 0, width, height, BookletUi.COLOR_BACKDROP);
 
 		Component title = this.title.copy().withStyle(ChatFormatting.BOLD);
@@ -147,7 +147,7 @@ public class BookletSettingsScreen extends Screen {
 				? "vmrbooklet.settings.write_back_on" : "vmrbooklet.settings.write_back_off");
 		context.text(this.font, syncLine, width / 2 - this.font.width(syncLine) / 2, syncLineY, COLOR_TEXT_DIM);
 
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 	}
 
 	// Vanilla's onClose() drops straight to the game; Esc should step back like Done.

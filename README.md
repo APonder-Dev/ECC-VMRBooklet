@@ -1,6 +1,6 @@
 # VMR Booklet
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-Loader%200.19.5%2B-3D3A4B)
 ![Version](https://img.shields.io/badge/version-1.0.3-D4B13A)
 ![License](https://img.shields.io/badge/license-CC0%201.0-lightgrey)
@@ -20,8 +20,8 @@ EcoCityCraft-specific beyond the `/sell` tracking feature).
 
 ## Requirements
 
-- Minecraft 26.3
-- Fabric Loader 0.19.5+
+- Minecraft 26.4 / 26.4.1
+- Fabric Loader 0.20.1+
 - Fabric API
 
 ## Install
@@ -31,7 +31,7 @@ Loader and Fabric API.
 
 ## Opening the booklet
 
-- Press **B** (rebindable in Controls → Key Binds)
+- Press **B** (rebindable in Controls â†’ Key Binds)
 - Or run `/vbooklet`
 - Or hover any item in your inventory, a chest, or the creative tabs and press **B** -
   the booklet opens with that item selected
@@ -143,15 +143,15 @@ The in-game help screen (click the **?** button) lists all of this in one place:
 
 These work anywhere in the game, each toggleable in the Mod Menu settings:
 
-- **Tooltip line** - every booklet item's tooltip shows `Booklet: 3/5` (or `✓ Booklet`), plus
-  `· Goal` if it's on your active goal list. On by default.
+- **Tooltip line** - every booklet item's tooltip shows `Booklet: 3/5` (or `âœ“ Booklet`), plus
+  `Â· Goal` if it's on your active goal list. On by default.
 - **Highlight needed items** - container slots holding something you still need get a gold tint,
   so sorting loot shows what's worth keeping. Off by default; not applied to the creative tabs.
 - **Goal HUD** - a small on-screen list of your active goal list with counts, in the corner you
   pick. Off by default.
 - **Session summary** - a "+N items this session" toast (with your streak) when you close the
   booklet or leave a server, only when something new was completed since the last one.
-- **Colorblind colors** - blue/orange/gray instead of green/yellow/gray everywhere, plus ✓ and ~
+- **Colorblind colors** - blue/orange/gray instead of green/yellow/gray everywhere, plus âœ“ and ~
   marks on list rows so state never depends on color alone.
 
 ## Custom item lists
@@ -215,7 +215,7 @@ HUD and its corner, session summary toasts, colorblind colors, your sheet
 link, and the side tracker (colors, presets, side, icons). There are four
 ways to open it, and Mod Menu is only one of them:
 
-- the ⚙ button in the booklet's header
+- the âš™ button in the booklet's header
 - `/vbooklet settings` (or `/vbooklet tracker` to go straight to the side tracker's options)
 - the "Open Booklet Settings" keybind (unbound by default - set it in Controls)
 - the settings button next to VMR Booklet in [Mod Menu](https://modrinth.com/mod/modmenu)'s mods list, if you have Mod Menu installed

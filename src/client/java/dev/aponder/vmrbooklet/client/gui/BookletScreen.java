@@ -692,7 +692,10 @@ public class BookletScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		// 26.4 moved the mouse position onto the extractor itself.
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
 		context.fill(0, 0, width, height, BookletUi.COLOR_BACKDROP);
 		context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, BookletUi.COLOR_PANEL);
 		BookletUi.border(context, panelX, panelY, panelWidth, panelHeight);
@@ -768,7 +771,7 @@ public class BookletScreen extends Screen {
 
 		drawOverlay(context);
 
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 
 		// Drawn AFTER the widgets: the Show dropdown opens downward right into the
 		// Category button's space, and drawing it before the widget pass let that

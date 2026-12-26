@@ -190,7 +190,7 @@ public class BookletTrackerSettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
 		context.fill(0, 0, width, height, BookletUi.COLOR_BACKDROP);
 
 		Component title = this.title.copy().withStyle(ChatFormatting.BOLD);
@@ -225,7 +225,7 @@ public class BookletTrackerSettingsScreen extends Screen {
 		BookletTrackerHud.drawPreview(context, this.font, sampleRows(), rightX, columnWidth,
 				rowsTop + (previewY + previewHeight - rowsTop) / 2 + 2);
 
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 	}
 
 	@Override

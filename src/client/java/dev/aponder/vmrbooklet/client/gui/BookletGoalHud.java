@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -61,7 +60,7 @@ public final class BookletGoalHud {
 		return drawnBounds;
 	}
 
-	private static void extract(GuiGraphicsExtractor context, DeltaTracker deltaTracker) {
+	private static void extract(GuiGraphicsExtractor context) {
 		// Cleared up front so every early return below leaves "not drawn".
 		drawnBounds = null;
 		if (!BookletSettings.hudEnabled()) {
